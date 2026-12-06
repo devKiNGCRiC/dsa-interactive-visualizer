@@ -92,15 +92,17 @@ Expandable cards with the definition, complexity analysis, pros and cons, and co
 
 ## 🎯 How scoring works
 
-In **Actual Results** mode, scores (0–10) come from your real runs, averaged per algorithm and normalised by array size `n`:
+In **Actual Results** mode, scores (0–10) come from your real runs, averaged per algorithm and normalised by `n²` (array size squared), the cost of the slowest sorts:
 
 | Score | Formula | Meaning |
 |---|---|---|
-| ⏱️ Time | `10 − (avg_comparisons / n²) × 10` | Fewer comparisons → higher score |
-| 💾 Space | `10 − (avg_swaps / n²) × 5` | Fewer swaps/memory writes → higher score |
-| ⭐ Overall | `(Time + Space) / 2` | Combined efficiency |
+| ⏱️ Time | `10 − (avg_comparisons / n²) × 20` | Fewer comparisons → higher score |
+| 💾 Space | `10 − (avg_swaps / n²) × 20` | Fewer swaps/writes → higher score |
+| ⭐ Overall | `0.7 × Time + 0.3 × Space` | Comparisons matter most |
 
-In **Theoretical** mode the overall score is a weighted mix: time complexity 40%, space complexity 30%, stability 20% and implementation simplicity 10%.
+In **Theoretical** mode the overall score (0–100) is a weighted mix: time complexity 60%, space complexity 20%, stability 10% and implementation simplicity 10%. O(n log n) sorts always rank above O(n²) sorts.
+
+The formulas live in [`src/utils/scoring.ts`](src/utils/scoring.ts) and are covered by unit tests.
 
 ---
 
@@ -123,7 +125,7 @@ In **Theoretical** mode the overall score is a weighted mix: time complexity 40%
 
 ## 🚀 Getting started
 
-**Prerequisites:** Node.js 18+ and npm.
+**Prerequisites:** Node.js 22.12+ (or 24+) and npm.
 
 ```bash
 # 1. Clone
@@ -147,6 +149,7 @@ npm run dev                  # http://localhost:5173
 | `npm run dev` | Start the dev server |
 | `npm run build` | Type-check and build for production |
 | `npm run preview` | Preview the production build |
+| `npm test` | Run the test suite (Vitest) |
 | `npm run lint` | Run ESLint |
 
 ---
@@ -166,7 +169,7 @@ npm run dev                  # http://localhost:5173
 
 ```
 src/
-├── algorithms/          # Sorting (and upcoming pathfinding) implementations
+├── algorithms/          # Sorting (and upcoming pathfinding) implementations + tests
 ├── components/
 │   ├── Common/          # Comparison, charts, learning mode, export, theme toggle, share…
 │   ├── Layout/          # Header, Footer
@@ -176,7 +179,8 @@ src/
 │   └── DataStructures/  # Coming soon
 ├── data/                # Algorithm metadata, explanations, code examples
 ├── stores/              # Zustand stores (algorithm state, theme)
-└── types/
+├── types/
+└── utils/               # Pure helpers (scoring) with tests
 screenshots/             # Images used in this README
 docs/                    # Project report and technical docs
 ```
@@ -200,11 +204,7 @@ See [ROADMAP.md](ROADMAP.md) for more detail.
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a branch: `git checkout -b feature/my-feature`
-3. Commit: `git commit -m "Add my feature"`
-4. Push: `git push origin feature/my-feature`
-5. Open a pull request
+Contributions are welcome, from fixing a typo to adding a new algorithm. Read **[CONTRIBUTING.md](CONTRIBUTING.md)** for setup, how the visualizer works, a step-by-step guide to adding an algorithm, and the PR checklist.
 
 Found a bug or have an idea? [Open an issue](https://github.com/devKiNGCRiC/dsa-interactive-visualizer/issues). For security reports, see [SECURITY.md](SECURITY.md).
 
@@ -212,7 +212,7 @@ Found a bug or have an idea? [Open an issue](https://github.com/devKiNGCRiC/dsa-
 
 ## 📄 License
 
-Released under the MIT License.
+Released under the [MIT License](LICENSE).
 
 ## 👨‍💻 Author
 
