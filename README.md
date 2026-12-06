@@ -7,6 +7,7 @@ An interactive web app for learning sorting algorithms by watching them run. Eve
 ![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
+[![CI](https://github.com/devKiNGCRiC/dsa-interactive-visualizer/actions/workflows/ci.yml/badge.svg)](https://github.com/devKiNGCRiC/dsa-interactive-visualizer/actions/workflows/ci.yml)
 
 **🌐 Live demo: [algovisualizer-pro.vercel.app](https://algovisualizer-pro.vercel.app)**
 
@@ -206,7 +207,7 @@ See [ROADMAP.md](ROADMAP.md) for more detail.
 
 Contributions are welcome, from fixing a typo to adding a new algorithm. Read **[CONTRIBUTING.md](CONTRIBUTING.md)** for setup, how the visualizer works, a step-by-step guide to adding an algorithm, and the PR checklist.
 
-Found a bug or have an idea? [Open an issue](https://github.com/devKiNGCRiC/dsa-interactive-visualizer/issues). For security reports, see [SECURITY.md](SECURITY.md).
+Found a bug or have an idea? [Open an issue](https://github.com/devKiNGCRiC/dsa-interactive-visualizer/issues). To report a security problem privately, use [Report a vulnerability](https://github.com/devKiNGCRiC/dsa-interactive-visualizer/security/advisories/new) (see [SECURITY.md](SECURITY.md)).
 
 ---
 

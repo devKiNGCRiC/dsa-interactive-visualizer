@@ -4,7 +4,7 @@ Thanks for wanting to help! Whether it's a typo fix, a new algorithm or a bug re
 
 ## Ways to contribute
 
-- **Report a bug:** [open an issue](https://github.com/devKiNGCRiC/dsa-interactive-visualizer/issues/new) with steps to reproduce, what you expected, what happened, and your browser/device. A screenshot helps a lot.
+- **Report a bug:** [open an issue](https://github.com/devKiNGCRiC/dsa-interactive-visualizer/issues/new/choose) and pick **Bug report**. The form asks for steps to reproduce, what you expected, and your browser/device. A screenshot helps a lot.
 - **Suggest a feature:** open an issue describing the idea and who it helps. For anything big, please discuss it in an issue *before* writing code, so your work doesn't clash with something already planned.
 - **Improve explanations:** algorithm text, learning tips and code examples live in [`src/data/algorithmData.ts`](src/data/algorithmData.ts) and [`src/components/Common/ExplanationMode.tsx`](src/components/Common/ExplanationMode.tsx). Clearer wording is a great first contribution.
 - **Write code:** pick an issue or something from the [roadmap](#good-places-to-start).
@@ -129,6 +129,10 @@ Tests use [Vitest](https://vitest.dev) and sit next to the code they test (`*.te
    - screenshots or a short GIF for any visual change
    - the issue it closes, if any (`Closes #12`)
 
+   The PR description is pre-filled with a template and checklist to help.
+
+7. **Wait for CI.** GitHub Actions runs lint, tests and the build on every pull request. If a check fails, click **Details** to see why, push a fix to the same branch, and it runs again.
+
 A maintainer will review it. Don't worry if changes are requested; that's a normal part of the process.
 
 ## Good places to start
@@ -143,7 +147,7 @@ From the [roadmap](ROADMAP.md):
 
 ## Security
 
-Please **don't** report security problems in public issues. See [SECURITY.md](SECURITY.md).
+Please **don't** report security problems in public issues. Use [**Report a vulnerability**](https://github.com/devKiNGCRiC/dsa-interactive-visualizer/security/advisories/new) instead, so only the maintainer sees it. See [SECURITY.md](SECURITY.md) for details.
 
 ## License
 
