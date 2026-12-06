@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react'
+import React, { useEffect, useState, useCallback, lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
 import { useAlgorithmStore } from '../../stores/algorithmStore'
 import ArrayVisualizer from './ArrayVisualizer'
@@ -8,10 +8,12 @@ import AlgorithmInfoCard from '../Common/AlgorithmInfoCard'
 import AlgorithmComparison from '../Common/AlgorithmComparison'
 import StepExplanation from '../Common/StepExplanation'
 import ExplanationMode from '../Common/ExplanationMode'
-import ComplexityGraphs from '../Common/ComplexityGraphs'
 import SideBySideComparison from '../Common/SideBySideComparison'
 import ExportResults from '../Common/ExportResults'
 import { algorithmData } from '../../data/algorithmData'
+
+// Recharts is heavy, so the charts load in their own chunk
+const ComplexityGraphs = lazy(() => import('../Common/ComplexityGraphs'))
 import { GitCompare } from 'lucide-react'
 import {
   bubbleSort,
@@ -367,7 +369,9 @@ const SortingSection: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.6 }}
       >
-        <ComplexityGraphs />
+        <Suspense fallback={null}>
+          <ComplexityGraphs />
+        </Suspense>
       </motion.div>
 
       {/* Export Results */}
