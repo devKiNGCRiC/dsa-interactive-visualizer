@@ -1,39 +1,41 @@
 # Security Policy
 
-## Supported Versions
+## Supported versions
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.0.x   | :white_check_mark: |
+Only the latest version on the `main` branch, which is what runs at [algovisualizer-pro.vercel.app](https://algovisualizer-pro.vercel.app), receives security fixes.
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-If you discover a security vulnerability, please send an email to security@algovisualizer.com.
-Please do not report security vulnerabilities through public GitHub issues.
+**Please do not report security problems in public issues, discussions or pull requests.**
 
-## Security Measures Implemented
+Report them privately through GitHub instead:
 
-### Frontend Security
-- XSS Protection Headers
-- Content Security Policy
-- HTTPS Enforcement
-- Input Sanitization
-- Secure Cookies
+1. Go to the [**Security** tab](https://github.com/devKiNGCRiC/dsa-interactive-visualizer/security) of this repository.
+2. Click **Report a vulnerability**.
+3. Describe the problem, how to reproduce it, and what an attacker could do with it.
 
-### Code Security
-- TypeScript for type safety
-- ESLint security rules
-- Dependency vulnerability scanning
-- No sensitive data in client-side code
+Only the maintainer can see your report. You can expect:
 
-### Deployment Security
-- Vercel security headers
-- Environment variable protection
-- HTTPS by default
-- DDoS protection
+- an acknowledgement within **7 days**
+- an update on whether it's confirmed and how it will be fixed
+- credit in the advisory once it's fixed, if you'd like it
 
-## Security Best Practices
-- Regular dependency updates
-- Security audit checks
-- Monitoring for vulnerabilities
-- Secure coding standards
+## Scope
+
+AlgoVisualizer Pro is a static, client-side web app: there is no backend, database or user account. Useful reports include:
+
+- cross-site scripting (XSS), for example through the custom array input
+- vulnerable dependencies that actually affect the deployed site
+- secrets or API keys committed to the repository
+- problems with the contact form (sent through EmailJS)
+
+Out of scope: denial-of-service against Vercel itself, issues that need a compromised device or browser, missing best-practice headers with no demonstrated impact, and reports produced by automated scanners without a working proof of concept.
+
+## What's in place
+
+- **Security headers** set by Vercel (`vercel.json`): `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy`
+- **HTTPS** on every page (Vercel default)
+- **No secrets in the code:** the only keys are public, browser-side IDs (Google Analytics, EmailJS public key) read from environment variables
+- **Dependabot** alerts and automatic security update pull requests
+- **Secret scanning** with push protection on the repository
+- **Continuous integration:** lint, tests and a production build run on every pull request
