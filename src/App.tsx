@@ -4,7 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Header from './components/Layout/Header'
 import Footer from './components/Layout/Footer'
 import SortingSection from './components/Sorting/SortingSection'
-import DonationReminder from './components/Common/DonationReminder'
+// TODO: re-enable once a real Buy Me a Coffee account is set up
+// import DonationReminder from './components/Common/DonationReminder'
 import GlobalReachSection from './components/Common/GlobalReachSection'
 import { useThemeStore } from './stores/themeStore'
 
@@ -91,7 +92,8 @@ function App() {
           <Route path="/resources" element={<ResourcesPage />} />
         </Routes>
         </Suspense>
-        <DonationReminder />
+        {/* TODO: re-enable once a real Buy Me a Coffee account is set up */}
+        {/* <DonationReminder /> */}
       </div>
     </Router>
   )

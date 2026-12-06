@@ -1,10 +1,11 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Coffee, Heart, Star, Globe, Users, Zap } from 'lucide-react'
+import { Heart, Star, Globe, Users, Zap } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Header from '../Layout/Header'
 import Footer from '../Layout/Footer'
-import BuyMeCoffeeButton from '../Common/BuyMeCoffeeButton'
+// TODO: re-enable once a real Buy Me a Coffee account is set up
+// import BuyMeCoffeeButton from '../Common/BuyMeCoffeeButton'
 
 const SupportPage: React.FC = () => {
   return (
@@ -79,7 +80,7 @@ const SupportPage: React.FC = () => {
 
             <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-6 space-y-3">
               <h3 className="font-semibold text-slate-900 dark:text-white flex items-center">
-                <Coffee className="h-5 w-5 mr-2 text-yellow-600" />
+                <Heart className="h-5 w-5 mr-2 text-pink-500" />
                 Your Support Helps:
               </h3>
               <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
@@ -108,7 +109,8 @@ const SupportPage: React.FC = () => {
 
             {/* CTA Buttons */}
             <div className="space-y-4 pt-4">
-              <BuyMeCoffeeButton variant="banner" />
+              {/* TODO: re-enable once a real Buy Me a Coffee account is set up */}
+              {/* <BuyMeCoffeeButton variant="banner" /> */}
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <motion.a

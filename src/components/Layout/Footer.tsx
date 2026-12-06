@@ -1,8 +1,9 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Heart, Github, Linkedin, Twitter, Coffee } from 'lucide-react'
-import BuyMeCoffeeButton from '../Common/BuyMeCoffeeButton'
+import { Heart, Github, Linkedin, Twitter } from 'lucide-react'
+// TODO: re-enable once a real Buy Me a Coffee account is set up
+// import BuyMeCoffeeButton from '../Common/BuyMeCoffeeButton'
 
 const Footer: React.FC = () => {
   return (
@@ -77,10 +78,11 @@ const Footer: React.FC = () => {
               ))}
             </div>
 
-            {/* Support Button */}
+            {/* Support Button: TODO: re-enable once a real Buy Me a Coffee account is set up
             <div className="pt-2">
               <BuyMeCoffeeButton variant="compact" />
             </div>
+            */}
 
             {/* Social Links */}
             <div className="flex space-x-4">
@@ -139,7 +141,7 @@ const Footer: React.FC = () => {
             </p>
             <div className="flex items-center space-x-4 text-sm">
               <Link to="/support" className="text-yellow-600 dark:text-yellow-400 hover:text-yellow-700 dark:hover:text-yellow-300 font-medium flex items-center space-x-1">
-                <Coffee className="h-4 w-4" />
+                <Heart className="h-4 w-4" />
                 <span>Support Project</span>
               </Link>
               <Link to="/privacy" className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
