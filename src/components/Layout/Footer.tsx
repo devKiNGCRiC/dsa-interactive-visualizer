@@ -1,6 +1,8 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Heart, Github, Linkedin, Twitter } from 'lucide-react'
+import { Heart, Github, Linkedin, Twitter, Coffee } from 'lucide-react'
+import BuyMeCoffeeButton from '../Common/BuyMeCoffeeButton'
 
 const Footer: React.FC = () => {
   return (
@@ -75,8 +77,13 @@ const Footer: React.FC = () => {
               ))}
             </div>
 
+            {/* Support Button */}
+            <div className="pt-2">
+              <BuyMeCoffeeButton variant="compact" />
+            </div>
+
             {/* Social Links */}
-            <div className="flex space-x-4 pt-4">
+            <div className="flex space-x-4">
               <motion.a
                 href="https://github.com/devKiNGCRiC/dsa-interactive-visualizer"
                 target="_blank"
@@ -114,18 +121,32 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="border-t border-slate-200 dark:border-slate-700 mt-8 pt-8 text-center">
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            © {new Date().getFullYear()} AlgoVisualizer Pro. Built for educational purposes by{' '}
-            <a
-              href="https://github.com/devKiNGCRiC"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary-600 dark:text-primary-400 hover:underline"
-            >
-              Raj Roy
-            </a>
-          </p>
+        <div className="border-t border-slate-200 dark:border-slate-700 mt-8 pt-8">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              © {new Date().getFullYear()} AlgoVisualizer Pro. Built for educational purposes by{' '}
+              <a
+                href="https://github.com/devKiNGCRiC"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary-600 dark:text-primary-400 hover:underline"
+              >
+                Raj Roy
+              </a>
+            </p>
+            <div className="flex items-center space-x-4 text-sm">
+              <Link to="/support" className="text-yellow-600 dark:text-yellow-400 hover:text-yellow-700 dark:hover:text-yellow-300 font-medium flex items-center space-x-1">
+                <Coffee className="h-4 w-4" />
+                <span>Support Project</span>
+              </Link>
+              <Link to="/privacy" className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                Privacy
+              </Link>
+              <Link to="/terms" className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                Terms
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </motion.footer>

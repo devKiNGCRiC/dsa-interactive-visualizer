@@ -1,7 +1,9 @@
 import React, { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Code2, Github, BookOpen, Zap, Menu, X, Info, Mail, Shield, FileText } from 'lucide-react'
+import { Code2, Github, BookOpen, Zap, Menu, X, Info, Mail, Shield, FileText, GraduationCap } from 'lucide-react'
+import ShareButton from '../Common/ShareButton'
+import ThemeToggle from '../Common/ThemeToggle'
 
 interface HeaderProps {
   activeSection?: string
@@ -20,6 +22,7 @@ const Header: React.FC<HeaderProps> = ({ activeSection, onSectionChange }) => {
 
   const utilityPages = [
     { id: 'about', label: 'About', icon: Info, path: '/about' },
+    { id: 'resources', label: 'Resources', icon: GraduationCap, path: '/resources' },
     { id: 'contact', label: 'Contact', icon: Mail, path: '/contact' },
     { id: 'privacy', label: 'Privacy', icon: Shield, path: '/privacy' },
     { id: 'terms', label: 'Terms', icon: FileText, path: '/terms' },
@@ -131,18 +134,22 @@ const Header: React.FC<HeaderProps> = ({ activeSection, onSectionChange }) => {
             </div>
           </nav>
 
-          {/* Desktop GitHub Link */}
-          <motion.a
-            href="https://github.com/devKiNGCRiC/dsa-interactive-visualizer"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden lg:flex items-center space-x-2 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Github className="h-4 w-4" />
-            <span className="text-sm font-medium">GitHub</span>
-          </motion.a>
+          {/* Desktop Actions - ShareButton and GitHub Link */}
+          <div className="hidden lg:flex items-center space-x-3">
+            <ShareButton variant="compact" />
+            <ThemeToggle />
+            <motion.a
+              href="https://github.com/devKiNGCRiC/dsa-interactive-visualizer"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Github className="h-4 w-4" />
+              <span className="text-sm font-medium">GitHub</span>
+            </motion.a>
+          </div>
 
           {/* Mobile Menu Button */}
           <motion.button

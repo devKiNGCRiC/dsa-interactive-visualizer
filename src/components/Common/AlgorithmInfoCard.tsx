@@ -6,9 +6,10 @@
  * including definitions, complexity analysis, advantages, disadvantages, and code examples.
  */
 
-import React, { useState } from 'react'
+import React from 'react'
 import { ChevronDown, ChevronUp, Code, Info, Zap, AlertCircle } from 'lucide-react'
 import type { AlgorithmInfo } from '../../data/algorithmData'
+import CodeSnippetsViewer from './CodeSnippetsViewer'
 
 // TypeScript: Component props interface
 interface AlgorithmCardProps {
@@ -26,12 +27,6 @@ const AlgorithmCard: React.FC<AlgorithmCardProps> = ({
   isOpen = false, 
   onToggle 
 }) => {
-  // State for managing which code language is currently displayed
-  const [selectedLanguage, setSelectedLanguage] = useState<string>('typescript')
-  
-  // Get available programming languages for this algorithm
-  const availableLanguages = Object.keys(algorithm.codeExamples)
-
   return (
     <div className="algorithm-card w-full max-w-full overflow-hidden">
       {/* Header Section */}
@@ -169,47 +164,8 @@ const AlgorithmCard: React.FC<AlgorithmCardProps> = ({
             </p>
           </div>
 
-          {/* Code Examples */}
-          <div className="w-full overflow-hidden">
-            <h4 className="font-semibold text-slate-900 dark:text-white mb-3 text-sm sm:text-base">
-              Implementation
-            </h4>
-            
-            {/* Language Selector */}
-            <div className="flex flex-wrap gap-1 sm:gap-2 mb-3 sm:mb-4 overflow-x-auto">
-              {availableLanguages.map((language) => (
-                <button
-                  key={language}
-                  onClick={() => setSelectedLanguage(language)}
-                  className={`px-2 sm:px-3 py-1 rounded-md text-xs sm:text-sm font-medium transition-colors flex-shrink-0 ${
-                    selectedLanguage === language
-                      ? 'bg-primary-600 text-white'
-                      : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-600'
-                  }`}
-                >
-                  {language.charAt(0).toUpperCase() + language.slice(1)}
-                </button>
-              ))}
-            </div>
-
-            {/* Code Block - Mobile Optimized */}
-            <div className="bg-slate-900 rounded-lg p-2 sm:p-4 overflow-hidden w-full">
-              <div className="overflow-x-auto max-w-full">
-                <pre className="text-xs sm:text-sm whitespace-pre-wrap break-words min-w-0">
-                  <code className="text-slate-100 break-words">
-                    {algorithm.codeExamples[selectedLanguage]}
-                  </code>
-                </pre>
-              </div>
-              
-              {/* Mobile scroll hint */}
-              <div className="block sm:hidden mt-2 text-center">
-                <p className="text-xs text-slate-400">
-                  ← Scroll horizontally to see full code →
-                </p>
-              </div>
-            </div>
-          </div>
+          {/* Code Examples with New Viewer */}
+          <CodeSnippetsViewer algorithm={algorithm} />
         </div>
       )}
     </div>

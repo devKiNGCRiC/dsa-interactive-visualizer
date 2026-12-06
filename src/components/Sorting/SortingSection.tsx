@@ -6,7 +6,13 @@ import SortingControls from './SortingControls'
 import PlaybackControls from './PlaybackControls'
 import AlgorithmInfoCard from '../Common/AlgorithmInfoCard'
 import AlgorithmComparison from '../Common/AlgorithmComparison'
+import StepExplanation from '../Common/StepExplanation'
+import ExplanationMode from '../Common/ExplanationMode'
+import ComplexityGraphs from '../Common/ComplexityGraphs'
+import SideBySideComparison from '../Common/SideBySideComparison'
+import ExportResults from '../Common/ExportResults'
 import { algorithmData } from '../../data/algorithmData'
+import { GitCompare } from 'lucide-react'
 import {
   bubbleSort,
   quickSort,
@@ -23,6 +29,8 @@ const SortingSection: React.FC = () => {
     algorithm,
     isPlaying,
     speed,
+    currentStep,
+    totalSteps,
     setIsPlaying,
     setIsPaused,
     setShouldStop,
@@ -32,10 +40,13 @@ const SortingSection: React.FC = () => {
     incrementComparisons,
     incrementSwaps,
     resetStats,
-    addPerformanceData
+    addPerformanceData,
+    setCurrentStep
   } = useAlgorithmStore()
   const [openCards, setOpenCards] = useState<{ [key: string]: boolean }>({})
   const [currentMessage, setCurrentMessage] = useState('')
+  const [showExplanationMode, setShowExplanationMode] = useState(false)
+  const [showSideBySide, setShowSideBySide] = useState(false)
 
   useEffect(() => {
     // Initialize with a random array if empty
@@ -88,6 +99,10 @@ const SortingSection: React.FC = () => {
         )
         setIsPlaying(false)
         
+        // Increment algorithm run count for donation reminder
+        const currentRunCount = parseInt(localStorage.getItem('algorithmRunCount') || '0')
+        localStorage.setItem('algorithmRunCount', (currentRunCount + 1).toString())
+        
         // Save performance data for comparison
         const currentState = useAlgorithmStore.getState()
         const timeComplexityMap: { [key: string]: string } = {
@@ -129,7 +144,12 @@ const SortingSection: React.FC = () => {
     if (step.message) {
       setCurrentMessage(step.message)
     }
-  }, [updateElements, updateElementValue, incrementComparisons, incrementSwaps, swapElements, array, setIsPlaying, addPerformanceData, algorithm])
+    
+    // Update step counter
+    if (step.stepNumber !== undefined) {
+      setCurrentStep(step.stepNumber)
+    }
+  }, [updateElements, updateElementValue, incrementComparisons, incrementSwaps, swapElements, array, setIsPlaying, addPerformanceData, algorithm, setCurrentStep])
 
   const resetArray = () => {
     if (isPlaying) return
@@ -232,7 +252,46 @@ const SortingSection: React.FC = () => {
         <SortingControls />
       </motion.div>
 
-      {/* Visualizer */}
+      {/* Explanation Mode Toggle */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.25 }}
+        className="flex justify-center gap-3"
+      >
+        <motion.button
+          onClick={() => setShowExplanationMode(!showExplanationMode)}
+          className={`px-4 py-2 rounded-lg font-medium transition-all flex items-center space-x-2 ${
+            showExplanationMode
+              ? 'bg-purple-500 text-white shadow-lg'
+              : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+          }`}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+        >
+          <span className="text-sm">
+            {showExplanationMode ? '✓ Learning Mode Active' : 'Enable Learning Mode'}
+          </span>
+        </motion.button>
+        
+        <motion.button
+          onClick={() => setShowSideBySide(true)}
+          className="px-4 py-2 rounded-lg font-medium transition-all flex items-center space-x-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+        >
+          <GitCompare className="h-4 w-4" />
+          <span className="text-sm">Compare Side-by-Side</span>
+        </motion.button>
+      </motion.div>
+
+      {/* Explanation Mode */}
+      <ExplanationMode algorithm={algorithm} isActive={showExplanationMode} />
+
+      {/* Side-by-Side Comparison Modal */}
+      <SideBySideComparison isOpen={showSideBySide} onClose={() => setShowSideBySide(false)} />
+
+      {/* Visualizer - THE MAIN SORTING VISUALIZATION */}
       <motion.div
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
@@ -256,17 +315,13 @@ const SortingSection: React.FC = () => {
         />
       </motion.div>
 
-      {/* Current Message */}
+      {/* Current Message with Step Tracking */}
       {currentMessage && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 rounded-lg p-3 mx-4"
-        >
-          <p className="text-sm text-primary-800 dark:text-primary-200 font-medium text-center">
-            {currentMessage}
-          </p>
-        </motion.div>
+        <StepExplanation 
+          message={currentMessage} 
+          stepNumber={currentStep} 
+          totalSteps={totalSteps} 
+        />
       )}
 
       {/* Algorithm Information Cards */}
@@ -304,6 +359,24 @@ const SortingSection: React.FC = () => {
         transition={{ delay: 0.5 }}
       >
         <AlgorithmComparison />
+      </motion.div>
+
+      {/* Performance Graphs */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.6 }}
+      >
+        <ComplexityGraphs />
+      </motion.div>
+
+      {/* Export Results */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.7 }}
+      >
+        <ExportResults />
       </motion.div>
     </motion.div>
   )

@@ -5,6 +5,7 @@ export interface SortingStep {
   indices: number[]
   value?: number // New field for setting a specific value
   message?: string
+  stepNumber?: number
 }
 
 export interface SortingContext {

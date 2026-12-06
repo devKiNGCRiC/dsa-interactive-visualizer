@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import Header from './components/Layout/Header'
@@ -10,7 +10,13 @@ import AboutPage from './components/Pages/AboutPage'
 import ContactPage from './components/Pages/ContactPage'
 import PrivacyPage from './components/Pages/PrivacyPage'
 import TermsPage from './components/Pages/TermsPage'
+import SupportPage from './components/Pages/SupportPage'
+import ResourcesPage from './components/Pages/ResourcesPage'
+import DonationReminder from './components/Common/DonationReminder'
+import GlobalReachSection from './components/Common/GlobalReachSection'
+import { useThemeStore } from './stores/themeStore'
 
+// Main visualizer component with section switching
 function MainVisualizer() {
   const [activeSection, setActiveSection] = useState('sorting')
 
@@ -45,12 +51,22 @@ function MainVisualizer() {
         </AnimatePresence>
       </main>
       
+      {/* Global Reach Section - only show on sorting (home) section */}
+      {activeSection === 'sorting' && <GlobalReachSection />}
+      
       <Footer />
     </>
   )
 }
 
 function App() {
+  const { theme, setTheme } = useThemeStore()
+
+  useEffect(() => {
+    // Initialize theme on app load
+    setTheme(theme)
+  }, [theme, setTheme])
+
   return (
     <Router>
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
@@ -60,7 +76,10 @@ function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
+          <Route path="/support" element={<SupportPage />} />
+          <Route path="/resources" element={<ResourcesPage />} />
         </Routes>
+        <DonationReminder />
       </div>
     </Router>
   )
