@@ -68,6 +68,7 @@ const DonationReminder: React.FC = () => {
               <div className="bg-gradient-to-r from-yellow-400 via-orange-400 to-pink-400 p-6 text-center relative">
                 <button
                   onClick={() => handleClose(false)}
+                  aria-label="Close"
                   className="absolute top-4 right-4 text-slate-900 hover:bg-white/20 rounded-full p-1 transition-colors"
                 >
                   <X className="h-5 w-5" />

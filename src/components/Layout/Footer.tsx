@@ -92,6 +92,7 @@ const Footer: React.FC = () => {
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 title="GitHub Repository"
+                aria-label="GitHub repository"
               >
                 <Github className="h-5 w-5" />
               </motion.a>
@@ -103,6 +104,7 @@ const Footer: React.FC = () => {
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 title="LinkedIn Profile"
+                aria-label="LinkedIn profile"
               >
                 <Linkedin className="h-5 w-5" />
               </motion.a>
@@ -114,6 +116,7 @@ const Footer: React.FC = () => {
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 title="X (Twitter) Profile"
+                aria-label="X (Twitter) profile"
               >
                 <Twitter className="h-5 w-5" />
               </motion.a>

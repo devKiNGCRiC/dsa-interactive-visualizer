@@ -73,7 +73,11 @@ const ArrayVisualizer: React.FC<ArrayVisualizerProps> = ({
   return (
     <div className="visualizer-container w-full">
       {/* Scrollable container */}
-      <div className="w-full overflow-x-auto visualizer-scroll">
+      <div
+        className="w-full overflow-x-auto visualizer-scroll"
+        role="img"
+        aria-label={`Array of ${array.length} values: ${array.map(el => el.value).join(', ')}`}
+      >
         <div 
           className={`flex items-end space-x-1 mx-auto px-4 ${
             shouldCenter() ? 'justify-center' : 'justify-start'
@@ -89,6 +93,7 @@ const ArrayVisualizer: React.FC<ArrayVisualizerProps> = ({
             <motion.div
               key={`${element.index}-${element.value}`}
               className={`relative flex flex-col items-center justify-end ${getBarClass(element.state)}`}
+              title={element.state === 'normal' ? `${element.value}` : `${element.value} (${element.state})`}
               style={{
                 height: `${getBarHeight(element.value)}px`,
                 width: `${getBarWidth()}px`,

@@ -50,6 +50,7 @@ const SideBySideComparison: React.FC<SideBySideComparisonProps> = ({ isOpen, onC
           </div>
           <button
             onClick={onClose}
+            aria-label="Close comparison"
             className="text-white hover:bg-white/20 rounded-lg p-2 transition-colors"
           >
             <X className="h-5 w-5" />

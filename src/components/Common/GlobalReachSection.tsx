@@ -1,31 +1,36 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Globe2, Users, TrendingUp, Star } from 'lucide-react'
+import { Layers, Code2, Heart, Github, Star } from 'lucide-react'
+import { algorithmData } from '../../data/algorithmData'
 
 const GlobalReachSection: React.FC = () => {
+  // Facts derived from the app itself, so they never go stale
+  const algorithms = Object.values(algorithmData)
+  const languageCount = new Set(algorithms.flatMap(a => Object.keys(a.codeExamples))).size
+
   const stats = [
     {
-      icon: Users,
-      value: '108+',
-      label: 'Active Users',
+      icon: Layers,
+      value: `${algorithms.length}`,
+      label: 'Sorting Algorithms',
       color: 'from-blue-500 to-blue-600'
     },
     {
-      icon: Globe2,
-      value: 'Global',
-      label: 'Worldwide Reach',
+      icon: Code2,
+      value: `${languageCount}`,
+      label: 'Code Languages',
       color: 'from-green-500 to-emerald-600'
     },
     {
-      icon: TrendingUp,
+      icon: Heart,
       value: '100%',
-      label: 'Organic Growth',
+      label: 'Free to Use',
       color: 'from-purple-500 to-purple-600'
     },
     {
-      icon: Star,
-      value: '4 Months',
-      label: 'Since Launch',
+      icon: Github,
+      value: 'MIT',
+      label: 'Open Source',
       color: 'from-yellow-500 to-orange-500'
     }
   ]

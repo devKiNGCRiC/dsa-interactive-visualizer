@@ -286,6 +286,8 @@ const SortingControls: React.FC<SortingControlsProps> = ({ onAlgorithmChange }) 
             <motion.button
               onClick={stopSorting}
               disabled={!isPlaying}
+              aria-label="Stop sorting"
+              title="Stop sorting"
               className="algorithm-button-danger flex items-center space-x-2"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -315,6 +317,8 @@ const SortingControls: React.FC<SortingControlsProps> = ({ onAlgorithmChange }) 
             <motion.button
               onClick={resetArray}
               disabled={isPlaying}
+              aria-label="Reset colors"
+              title="Reset colors"
               className="algorithm-button-secondary flex items-center space-x-2"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -398,13 +402,15 @@ const SortingControls: React.FC<SortingControlsProps> = ({ onAlgorithmChange }) 
       {/* Speed and Size Controls */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+          <label htmlFor="speed-slider" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
             Speed: {speed}%
           </label>
           <input
             type="range"
             min="1"
             max="500"
+            id="speed-slider"
+            aria-valuetext={`${speed}%`}
             value={speed}
             onChange={(e) => handleSpeedChange(Number(e.target.value))}
             className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer slider"
@@ -412,13 +418,14 @@ const SortingControls: React.FC<SortingControlsProps> = ({ onAlgorithmChange }) 
         </div>
         
         <div>
-          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+          <label htmlFor="size-slider" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
             Array Size: {arraySize}
           </label>
           <input
             type="range"
             min="5"
             max="100"
+            id="size-slider"
             value={arraySize}
             onChange={(e) => handleArraySizeChange(Number(e.target.value))}
             disabled={isPlaying}
@@ -432,6 +439,8 @@ const SortingControls: React.FC<SortingControlsProps> = ({ onAlgorithmChange }) 
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
+          role="status"
+          aria-live="polite"
           className="bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 rounded-lg p-3"
         >
           <p className="text-sm text-primary-800 dark:text-primary-200 font-medium">
