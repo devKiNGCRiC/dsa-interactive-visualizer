@@ -8,92 +8,13 @@
 
 import React, { useState, useMemo } from 'react'
 import { BarChart3, Clock, Zap, AlertTriangle, CheckCircle, ArrowUpDown, PlayCircle } from 'lucide-react'
-import { algorithmData, type AlgorithmInfo } from '../../data/algorithmData'
+import { algorithmData } from '../../data/algorithmData'
+import { calculateTheoreticalMetrics, calculateActualScores } from '../../utils/scoring'
 import { useAlgorithmStore } from '../../stores/algorithmStore'
-
-// TypeScript: Interface for comparison metrics
-interface ComparisonMetrics {
-  algorithm: string
-  timeComplexityScore: number
-  spaceComplexityScore: number
-  stabilityScore: number
-  implementationScore: number
-  overallScore: number
-  recommendation: string
-}
 
 // TypeScript: Props interface for the component
 interface AlgorithmComparisonProps {
   selectedAlgorithms?: string[]
-}
-
-/**
- * Helper function to convert Big O notation to numeric scores for comparison
- * Higher scores indicate better performance
- */
-const getComplexityScore = (complexity: string): number => {
-  const scoreMap: { [key: string]: number } = {
-    'O(1)': 100,
-    'O(log n)': 90,
-    'O(n)': 80,
-    'O(n log n)': 70,
-    'O(n²)': 40,
-    'O(n³)': 20,
-    'O(2^n)': 10
-  }
-  return scoreMap[complexity] || 50
-}
-
-/**
- * Calculate comprehensive metrics for algorithm comparison
- */
-const calculateMetrics = (algorithmKey: string, algorithm: AlgorithmInfo): ComparisonMetrics => {
-  // Time complexity: average case weighted higher
-  const timeScore = (
-    getComplexityScore(algorithm.timeComplexity.best) * 0.2 +
-    getComplexityScore(algorithm.timeComplexity.average) * 0.6 +
-    getComplexityScore(algorithm.timeComplexity.worst) * 0.2
-  )
-  
-  // Space complexity score
-  const spaceScore = getComplexityScore(algorithm.spaceComplexity)
-  
-  // Stability score (based on advantages/disadvantages)
-  const isStable = algorithm.advantages.some(adv => 
-    adv.toLowerCase().includes('stable')
-  )
-  const stabilityScore = isStable ? 100 : 50
-  
-  // Implementation complexity (inverse of advantages mentioning simplicity)
-  const isSimple = algorithm.advantages.some(adv => 
-    adv.toLowerCase().includes('simple') || adv.toLowerCase().includes('easy')
-  )
-  const implementationScore = isSimple ? 90 : 70
-  
-  // Overall score calculation
-  const overallScore = (timeScore * 0.4 + spaceScore * 0.3 + stabilityScore * 0.2 + implementationScore * 0.1)
-  
-  // Generate recommendation based on scores
-  let recommendation = ''
-  if (overallScore >= 80) {
-    recommendation = 'Excellent choice for most use cases'
-  } else if (overallScore >= 70) {
-    recommendation = 'Good general-purpose algorithm'
-  } else if (overallScore >= 60) {
-    recommendation = 'Suitable for specific scenarios'
-  } else {
-    recommendation = 'Best for educational purposes'
-  }
-  
-  return {
-    algorithm: algorithmKey,
-    timeComplexityScore: Math.round(timeScore),
-    spaceComplexityScore: Math.round(spaceScore),
-    stabilityScore,
-    implementationScore,
-    overallScore: Math.round(overallScore),
-    recommendation
-  }
 }
 
 const AlgorithmComparison: React.FC<AlgorithmComparisonProps> = ({ 
@@ -126,7 +47,7 @@ const AlgorithmComparison: React.FC<AlgorithmComparisonProps> = ({
   // Calculate metrics for all selected algorithms and sort them
   const metrics = useMemo(() => {
     const calculated = comparing.map(key => 
-      calculateMetrics(key, algorithmData[key])
+      calculateTheoreticalMetrics(key, algorithmData[key])
     )
     
     // Sort based on selected criteria
@@ -146,32 +67,9 @@ const AlgorithmComparison: React.FC<AlgorithmComparisonProps> = ({
   const sortedAlgorithms = useMemo(() => {
     if (!showActualData) return comparing
     
-    // Calculate dynamic performance-based scores for actual results
-    const calculateActualPerformanceScores = (algorithm: string) => {
-      const perfData = actualPerformance[algorithm]
-      if (!perfData || perfData.comparisons.length === 0) {
-        return { timeScore: 0, spaceScore: 0, overallScore: 0 }
-      }
-      
-      const avgComparisons = perfData.comparisons.reduce((a, b) => a + b, 0) / perfData.comparisons.length
-      const avgSwaps = perfData.swaps.reduce((a, b) => a + b, 0) / perfData.swaps.length
-      const avgArraySize = perfData.arraySizes.reduce((a, b) => a + b, 0) / perfData.arraySizes.length
-      
-      // Calculate efficiency ratios (lower is better, so we invert for scoring)
-      const comparisonRatio = avgComparisons / (avgArraySize * avgArraySize) // Normalize by O(n²)
-      const swapRatio = avgSwaps / (avgArraySize * avgArraySize)
-      
-      // Convert to scores (0-10, higher is better)
-      const timeScore = Math.max(0, Math.min(10, 10 - (comparisonRatio * 10)))
-      const spaceScore = Math.max(0, Math.min(10, 10 - (swapRatio * 5))) // Swaps indicate memory usage
-      const overallScore = (timeScore + spaceScore) / 2
-      
-      return {
-        timeScore: Math.round(timeScore * 10) / 10,
-        spaceScore: Math.round(spaceScore * 10) / 10,
-        overallScore: Math.round(overallScore * 10) / 10
-      }
-    }
+    const calculateActualPerformanceScores = (algorithm: string) =>
+      (actualPerformance[algorithm] && calculateActualScores(actualPerformance[algorithm])) ||
+      { timeScore: 0, spaceScore: 0, overallScore: 0 }
     
     // Sort algorithms based on actual performance scores
     return [...comparing].sort((a, b) => {
@@ -399,30 +297,12 @@ const AlgorithmComparison: React.FC<AlgorithmComparisonProps> = ({
                     const avgArraySize = perfData.arraySizes.length > 0 ? perfData.arraySizes.reduce((a, b) => a + b, 0) / perfData.arraySizes.length : 0;
                     const totalRuns = perfData.comparisons.length;
                     
-                    // Calculate scores based on actual performance data
-                    let timeScore, spaceScore, overallScore;
-                    
-                    if (totalRuns > 0) {
-                      // Calculate efficiency ratios (lower is better, so we invert for scoring)
-                      const comparisonRatio = avgComparisons / (avgArraySize * avgArraySize); // Normalize by O(n²)
-                      const swapRatio = avgSwaps / (avgArraySize * avgArraySize);
-                      
-                      // Convert to scores (0-10, higher is better)
-                      timeScore = Math.max(0, Math.min(10, 10 - (comparisonRatio * 10)));
-                      spaceScore = Math.max(0, Math.min(10, 10 - (swapRatio * 5))); // Swaps indicate memory usage
-                      overallScore = (timeScore + spaceScore) / 2;
-                      
-                      // Round to 1 decimal place
-                      timeScore = Math.round(timeScore * 10) / 10;
-                      spaceScore = Math.round(spaceScore * 10) / 10;
-                      overallScore = Math.round(overallScore * 10) / 10;
-                    } else {
-                      // No performance data available, use theoretical scores
-                      const algorithmMetrics = calculateMetrics(algorithm, algorithmData[algorithm]);
-                      timeScore = algorithmMetrics.timeComplexityScore;
-                      spaceScore = algorithmMetrics.spaceComplexityScore;
-                      overallScore = algorithmMetrics.overallScore;
-                    }
+                    // Scores from recorded runs, or theoretical scores when there are none
+                    const actualScores = calculateActualScores(perfData);
+                    const theoretical = calculateTheoreticalMetrics(algorithm, algorithmData[algorithm]);
+                    const timeScore = actualScores ? actualScores.timeScore : theoretical.timeComplexityScore;
+                    const spaceScore = actualScores ? actualScores.spaceScore : theoretical.spaceComplexityScore;
+                    const overallScore = actualScores ? actualScores.overallScore : theoretical.overallScore;
                     
                     return (
                       <tr key={algorithm} className="hover:bg-slate-50 dark:hover:bg-slate-700/50">
